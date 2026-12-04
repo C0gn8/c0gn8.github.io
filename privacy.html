@@ -9,36 +9,36 @@
 <link rel="canonical" href="https://c0gn8.github.io/privacy.html">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  :root { --bg: #0b0716; --card: #1a1130; --line: #34245a; --ink: #f1ecff; --dim: #b4a8d4; --pink: #ff4fb8; --cyan: #3de8ff; --green: #6dff9a; }
+  :root { --ink: #1d1630; --soft: #5b4f6d; --cream: #fff6e8; --lip: #f0dcc2; --line: #ecdcc6; --aur: #36e2b4; --pop: #ff8a5c; --tick: #1e9a63; --link: #2f4fb0; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 'Space Grotesk', system-ui, sans-serif; }
-  a { color: var(--cyan); }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.65 'Lexend', system-ui, sans-serif; }
+  a { color: var(--link); }
+  b, strong { font-weight: 600; }
   .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,7,22,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; width: min(1120px, calc(100% - 32px)); }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 18px 'Orbitron', sans-serif; letter-spacing: .06em; }
-  .brand img { width: 38px; height: 38px; border-radius: 50%; }
-  header.top nav { margin-left: auto; } header.top nav a { color: var(--dim); text-decoration: none; font-weight: 500; }
-  h1 { font: 800 clamp(30px, 5vw, 46px)/1.15 'Orbitron', sans-serif; margin: 56px 0 6px; letter-spacing: .03em;
-       background: linear-gradient(90deg, var(--cyan), #fff 50%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .updated { color: var(--dim); margin: 0 0 28px; }
-  h2 { font: 700 22px 'Orbitron', sans-serif; letter-spacing: .02em; margin: 44px 0 10px; color: #fff; }
-  h3 { font-size: 18px; margin: 26px 0 6px; color: var(--cyan); }
-  p, li { color: #e4ddf7; } ul { padding-left: 22px; } li { margin: 4px 0; }
-  .summary { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
-  .summary ul { margin: 6px 0 0; } .summary li b { color: var(--green); }
-  .kids { background: rgba(109,255,154,.07); border: 1px solid rgba(109,255,154,.35); border-radius: 14px; padding: 14px 20px; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 15.5px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--dim); font-weight: 700; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11,18,48,.94); backdrop-filter: blur(8px); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 62px; width: min(1120px, calc(100% - 32px)); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font: 800 20px 'Grandstander', sans-serif; }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; }
+  header.top nav { margin-left: auto; } header.top nav a { color: #cfe6ff; text-decoration: none; font-size: 15px; }
+  h1 { font: 800 clamp(32px, 5vw, 48px)/1.1 'Grandstander', sans-serif; margin: 52px 0 6px; }
+  .updated { color: var(--soft); margin: 0 0 28px; }
+  h2 { font: 800 25px/1.2 'Grandstander', sans-serif; margin: 44px 0 10px; }
+  h3 { font: 800 19px 'Grandstander', sans-serif; margin: 26px 0 6px; color: var(--pop); }
+  p, li { color: #2c2440; } ul { padding-left: 22px; } li { margin: 4px 0; }
+  .summary { background: #fff; border-radius: 20px; box-shadow: 0 5px 0 var(--lip); padding: 18px 24px; }
+  .summary ul { margin: 6px 0 0; } .summary li b { color: var(--tick); }
+  .kids { background: #e3f8ef; border-radius: 18px; padding: 14px 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 15.5px; background: #fff; border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-weight: 600; }
   .toc { columns: 2; column-gap: 28px; padding-left: 20px; } @media (max-width: 640px) { .toc { columns: 1; } table { font-size: 14.5px; } }
-  footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  footer { margin-top: 64px; border-top: 2px dashed var(--line); padding: 26px 0 40px; color: var(--soft); font-size: 15px; }
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><img src="img/dr_o.jpg" alt="">NEUROKIND</a>
+  <a class="brand" href="index.html"><img src="img/dr_o.jpg" alt="">NeuroKind Games</a>
   <nav><a href="index.html">← Back to the games</a></nav>
 </div></header>
 
