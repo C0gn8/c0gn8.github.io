@@ -87,8 +87,12 @@
   @media (max-width: 820px) { .stats { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 460px) { .stats { grid-template-columns: 1fr; } }
   .families { margin-top: 36px; }
-  .families h3 { font-weight: 800; font-size: 22px; margin: 0 0 14px; }
+  .families h3 { font-weight: 800; font-size: 22px; margin: 0 0 6px; }
   .families .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .certhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 18px; }
+  .certhead img { width: 260px; max-width: 100%; height: auto; border-radius: 10px; background: #fff; }
+  .certhead p { margin: 0; flex: 1 1 260px; color: var(--soft); }
+  .fam .quote + .quote { margin-top: 10px; }
   .fam { padding: 16px 20px; margin: 0; }
   .fam .stars { color: #f2a91d; letter-spacing: 2px; font-size: 16px; }
   .fam blockquote { margin: 6px 0 4px; font-size: 17px; }
@@ -244,7 +248,9 @@
     </article>
   </div>
   <div class="families" id="families" hidden>
-    <h3>What families say</h3>
+    <h3>Independently certified</h3>
+    <div class="certhead"><img src="img/eas/certified-wide.png" alt="Certified on the Educational App Store" width="640" height="207" loading="lazy">
+      <p>The Educational App Store reviews learning apps and certifies the ones it judges good for children. Here's what its reviewers said about ours.</p></div>
     <div class="list"></div>
   </div>
 </section>
@@ -449,11 +455,11 @@
   const REVIEWS = {
     site: '',
     brainypet:     { page: '', quote: '', badge: '', certificate: '' },
-    stickandlearn: { page: '', quote: '', badge: '', certificate: '' },
+    stickandlearn: { page: '', quote: '', badge: 'img/eas/certified.png', certificate: '' },
     paintandlearn: { page: '', quote: '', badge: '', certificate: '' },
     clevercafe:    { page: '', quote: '', badge: '', certificate: '' },
-    smartsports:   { page: '', quote: '', badge: '', certificate: '' },
-    mindpalace:    { page: '', quote: '', badge: '', certificate: '' },
+    smartsports:   { page: '', quote: '', badge: 'img/eas/certified.png', certificate: '' },
+    mindpalace:    { page: '', quote: '', badge: 'img/eas/certified.png', certificate: '' },
   };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   let reviewed = 0;
@@ -462,32 +468,32 @@
     if (!r || !(r.page || r.quote || r.badge)) return;
     reviewed++;
     const link = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + text + '</a>';
-    const img = r.badge ? '<img src="' + esc(r.badge) + '" alt="Reviewed by the Educational App Store">' : '';
+    const img = r.badge ? '<img src="' + esc(r.badge) + '" alt="Certified by the Educational App Store">' : '';
     const by = [r.page ? link(r.page, 'Read the review') : '', r.certificate ? link(r.certificate, 'Certificate') : ''].filter(Boolean).join(' · ');
     const box = document.createElement('div');
     box.className = 'review';
     box.innerHTML = (r.badge && r.page ? link(r.page, img) : img) + '<div>' + (r.quote ? '<blockquote>&ldquo;' + esc(r.quote) + '&rdquo;</blockquote>' : '')
-      + '<div class="by">Educational App Store' + (by ? ' · ' + by : '') + '</div></div>';
+      + '<div class="by"><b>Certified</b> by the Educational App Store' + (by ? ' · ' + by : '') + '</div></div>';
     el.parentNode.insertBefore(box, el);
   });
-  // ---- What families say: real store reviews, word for word. text = English (translated if needed), original = the
-  //   reviewer's own words when not in English, source = where it's from. The section stays hidden while this is empty.
-  const FAMILY_REVIEWS = [
-    { game: 'BrainyPet', stars: 5, text: "It's nice to use.", original: '사용하기 좋아요', source: 'Google Play review, South Korea', lang: 'ko' },
-    { game: 'BrainyPet', stars: 5, text: 'Sweet.', original: 'حلوة', source: 'Google Play review', lang: 'ar' },
+  // ---- Independently certified: quotes from Educational App Store reviews, word for word (… marks a cut).
+  //   Their review pages are private links, so they are quoted but not linked. Add the other games as their reviews arrive.
+  const CERTIFIED = [
+    { game: 'Stick and Learn', ages: 'ages 3 to 6', quotes: ['…a thoughtfully designed supplementary activity for preschool children…', 'Thirty-second spoken lessons are a manageable starting point for preschoolers…'] },
+    { game: 'Smart Sports', ages: 'ages 6 to 10', quotes: ['…shows the right answer kindly and never takes anything away.'] },
+    { game: 'Mind Palace', ages: 'ages 9 and up', quotes: ['Learning has an immediate purpose', 'The varied question types, one-time price and offline play are appealing.'] },
   ];
-  if (FAMILY_REVIEWS.length) {
+  if (CERTIFIED.length) {
     const box = document.getElementById('families');
-    box.querySelector('.list').innerHTML = FAMILY_REVIEWS.map(r =>
-      '<figure class="fam"><div class="stars" aria-label="' + r.stars + ' out of 5 stars">' + '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) + '</div>'
-      + '<blockquote>&ldquo;' + esc(r.text) + '&rdquo;</blockquote>'
-      + (r.original ? '<p class="orig">Original: <span lang="' + (r.lang || '') + '">' + esc(r.original) + '</span></p>' : '')
-      + '<figcaption><b>' + esc(r.game) + '</b> · ' + esc(r.source) + '</figcaption></figure>').join('');
+    box.querySelector('.list').innerHTML = CERTIFIED.map(r =>
+      '<figure class="fam">' + r.quotes.map(q => '<blockquote class="quote">&ldquo;' + esc(q) + '&rdquo;</blockquote>').join('')
+      + '<figcaption><b>' + esc(r.game) + '</b> · ' + esc(r.ages) + ' · Educational App Store review</figcaption></figure>').join('');
     box.hidden = false;
   }
   if (reviewed || REVIEWS.site) {
     const p = document.getElementById('reviewed');
-    p.innerHTML = '&#10003; Independently reviewed by the ' + (REVIEWS.site ? '<a href="' + esc(REVIEWS.site) + '" target="_blank" rel="noopener">Educational App Store</a>' : 'Educational App Store') + '.';
+    const n = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'All six'][reviewed] || reviewed;
+    p.innerHTML = '&#10003; ' + n + ' of our learning games ' + (reviewed === 1 ? 'is' : 'are') + ' certified by the ' + (REVIEWS.site ? '<a href="' + esc(REVIEWS.site) + '" target="_blank" rel="noopener">Educational App Store</a>' : 'Educational App Store') + '. <a href="#families">See what its reviewers said</a>.';
     p.hidden = false;
   }
   // ---- Store sales: 'game_store': 'last day of the sale' (YYYY-MM-DD). The button says "free until ..." and goes back by itself after that day.
